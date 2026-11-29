@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaction Reconciliation</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Transaction Reconciliation</h1>
+      <p>Compare a bank statement with an internal ledger. Find matches and review differences.</p>
+    </header>
+
+    <form id="comparison" class="panel" aria-label="Compare transactions">
+      <div class="files">
+        <label>Bank statement <input name="statement" type="file" accept=".csv,text/csv" required></label>
+        <label>Internal ledger <input name="ledger" type="file" accept=".csv,text/csv" required></label>
+      </div>
+      <div class="actions">
+        <button type="submit">Compare CSV files</button>
+        <button id="demo" class="secondary" type="button">Try sample data</button>
+      </div>
+      <details>
+        <summary>CSV format and sample files</summary>
+        <p>Use fictional data in UTF-8 CSVs of up to 256 KiB each. Include the header
+          <code>id,date,amount,description</code> and use dates like <code>2026-11-02</code>.
+          Use a single currency and the same sign convention in both files.</p>
+        <p><a href="samples/statement.csv" download>Sample statement</a> ·
+          <a href="samples/ledger.csv" download>Sample ledger</a></p>
+      </details>
+    </form>
+
+    <p id="status" role="status" aria-atomic="true"></p>
+    <section id="report" aria-labelledby="report-heading" hidden>
+      <h2 id="report-heading">Reconciliation report</h2>
+      <dl class="metrics">
+        <div><dt>Matched pairs</dt><dd id="matched-pairs">0</dd></div>
+        <div><dt>Groups to review</dt><dd id="review-groups">0</dd></div>
+        <div><dt>Statement-only rows</dt><dd id="statement-only">0</dd></div>
+        <div><dt>Ledger-only rows</dt><dd id="ledger-only">0</dd></div>
+      </dl>
+      <p id="empty-report" hidden>Both files contained headers with zero transaction rows.</p>
+      <div id="table-region" class="table-region" tabindex="0" role="region" aria-label="Transactions by date and amount">
+        <table>
+          <caption>Results grouped by date and signed amount</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Result</th>
+              <th scope="col">Statement</th>
+              <th scope="col">Ledger</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

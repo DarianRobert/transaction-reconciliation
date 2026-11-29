@@ -1,0 +1,30 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run unit tests
+        run: dotnet test Reconciliation.slnx --configuration Release
+      - name: Build the container
+        run: docker build --tag transaction-reconciliation:test .
+      - name: Verify the running app
+        run: |
+          docker run --detach --name reconciliation-check --publish 127.0.0.1:5080:8080 transaction-reconciliation:test
+          trap 'docker logs reconciliation-check; docker rm --force reconciliation-check' EXIT
+          python3 tests/smoke.py http://127.0.0.1:5080
