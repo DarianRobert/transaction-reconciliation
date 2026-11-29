@@ -20,7 +20,7 @@ def wait_for_server(base_url):
             with urlopen(f"{base_url}/api/health", timeout=2) as response:
                 assert json.load(response) == {"status": "ok"}
                 return
-        except URLError:
+        except (URLError, ConnectionError, TimeoutError):
             sleep(0.5)
     raise RuntimeError("The application did not start within 30 seconds.")
 
