@@ -32,7 +32,7 @@ async function compare(getFormData) {
     const result = await response.json().catch(() => ({}));
     if (!response.ok) {
       const errors = Object.entries(result.errors ?? {}).flatMap(([name, messages]) =>
-        messages.map((message) => `${name === "statement" ? "Bank statement" : "Internal ledger"} — ${message}`));
+        messages.map((message) => `Check the ${name === "statement" ? "bank statement" : "internal ledger"}. ${message}`));
       throw new Error(errors.join("\n") || result.detail || "Upload failed. Use two CSV files of up to 256 KiB each.");
     }
 
@@ -93,5 +93,5 @@ function addCell(row, text, className = "") {
 }
 
 function formatTransactions(transactions) {
-  return transactions.map(({ id, description }) => description ? `${id} · ${description}` : id).join("\n") || "—";
+  return transactions.map(({ id, description }) => description ? `${id} · ${description}` : id).join("\n") || "None";
 }

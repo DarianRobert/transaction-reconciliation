@@ -1,6 +1,6 @@
 # Transaction Reconciliation
 
-A small ASP.NET Core app for comparing a bank statement with an internal ledger. Upload two fictional CSV exports to see matches, one-sided transactions, and groups that need review.
+Compare a bank statement with an internal ledger by uploading two CSV files. The app matches entries by date and amount and points out missing entries or possible duplicates. The example CSVs use fictional transactions.
 
 ## Run the demo
 
@@ -60,4 +60,3 @@ GitHub Actions runs the unit tests, builds the Docker image, and runs the HTTP c
 
 A useful first extension is to try matching on a shared payment reference within a group that needs review. Add a test where two same-date payments have equal amounts and only one reference appears on both sides.
 
-Initial prototype prepared with AI assistance.
